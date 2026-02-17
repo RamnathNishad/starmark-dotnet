@@ -1,0 +1,113 @@
+Architecture:-
+
+Front-end(Angular)-------->ASP.NET Core Web API(backend-service)----Repository Layer(database)
+
+WEB API:- -RestFul features:-
+-HTTP Service for various types of clients like mobile,desktop, web , iots etc
+-Communicates data in various formats like json, xml, binary and other custom format. It has a component called MediaTypeFormatter which takes care of various formats of response.
+-Client will not know how the server is implemented and server will also not worry about who is the client.
+-data will be communicated over messages 
+-it should follow HTTP headers requests for accessing resources on the server
+-everything on the server is treated as a resource and resources are accessed as an uri, it is abstracted from the client.
+-HTTP CRUD request/response
+a) HTTP GET----> retrieving the resource from server
+b) HTTP POST ---> creating a resource on server
+c) HTTP PUT  ---> Updating the resource on server
+d) HTTP DELETE--> Deleting the resource on the server
+
+-Content negotiation:- API gives a response in a default format (mostly json) when the requested format is not configured.
+
+
+---ASP.NET Core WEB API:-
+-MVC pattern (View is not there)
+-Routing services
+-Dependency Injection service
+-Middlewares for other various services like exception handling, logging, authentication, CORS etc 
+
+Model----> data and logic
+Controller---> for deciding what to server when requestion comes from the client like navigating the request and returning response.
+
+
+============EF Core===========
+Packages to be installed
+1) Microsoft.EntityFrameworkCore
+2) Microsoft.EntityFrameworkCore.SqlServer
+
+EF Core:-
+
+ADO.NET and EF Core:-
+1) In ADO.Net models are created and mapped manually but EF tables are mapped to model
+
+EF Core is an open source ORM(Object-Relational Mapping) tool.
+
+There are basically approaches of EF Core:-
+a) Database-First Approach:- In this database is already present, we just define models and context and map them with database objects.
+
+Packages to be installed
+1) Microsoft.EntityFrameworkCore
+2) Microsoft.EntityFrameworkCore.SqlServer
+3) Microsoft.EntityFrameworkCore.Tools :- for migration and Scaffold commands
+
+
+i) we manually defined models and do mapping
+ii) use a command to generate models and dbcontext automatically out of database.
+we use command : Scaffold-DbContext in package console window
+
+Scaffold-DbContext "Data Source=192.168.168.24;Initial Catalog=CYGNUS-QC-RAMNATH;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
+
+Define repository layer using DbContext and Models
+
+b) Code-First Approach:- In this approach, we define models and DbContext without any existing database and tables. Database and tables get created using commands called:
+ 	Migration commands.
+	-to create any migration : Add-Migration <name of migration>
+	this will only generate C# code for database and tables, no database will be created 	with this command. This migration code is called fluent API .
+
+	-to create db and tables run: Update-Database <name of migration>
+
+
+Steps:
+a) Install the 4 packages 
+1) Microsoft.EntityFrameworkCore
+2) Microsoft.EntityFrameworkCore.SqlServer
+3) Microsoft.EntityFrameworkCore.Tools :- for migration and Scaffold commands
+4) Microsoft.EntityFrameworkCore.Design
+
+b) Define the models and DbContext classes
+
+c) Build the app
+
+d) run Add-migration in package console window within the project
+
+e) run the migration using Update-Database 
+
+f) In future, if u modify the dbcontext and/or models, we need to add another migration for that changes and run that migration using Update-Database command.
+
+Note: by default Update-Database runs latest migration code. if u want to run a particular migration provide the name of it as : Update-Database <migration name>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
